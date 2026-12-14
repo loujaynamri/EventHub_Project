@@ -1,1 +1,38 @@
-<p>detail-evenement works!</p>
+@if (evenement(); as e) {
+  <article class="panneau">
+    <app-badge-categorie [categorie]="e.categorie" />
+    @if (termine()) {
+      <span class="termine">Terminé</span>
+    }
+
+    <h1>{{ e.titre }}</h1>
+    <p class="club">{{ e.club }}</p>
+    <p>{{ e.description }}</p>
+
+    <ul>
+      <li>📅 {{ e.date | date: 'EEEE d MMMM y, HH:mm' }}</li>
+      <li>📍 {{ e.lieu }}</li>
+      <li>💰 {{ e.gratuit ? 'Gratuit' : 'Payant' }}</li>
+      <li>👥 {{ e.placesReservees }} / {{ e.capacite }} places réservées</li>
+    </ul>
+
+    <div class="barre" role="progressbar" [attr.aria-valuenow]="taux()" aria-valuemin="0" aria-valuemax="100">
+      <div class="rempli" [class.plein]="complet()" [style.width.%]="taux()"></div>
+    </div>
+    <p class="etat">{{ restantes() | etatPlaces }}</p>
+
+    <div class="actions">
+      @if (dejaInscrit()) {
+        <p class="alerte alerte-succes">Vous êtes déjà inscrit</p>
+      } @else if (!complet() && !termine()) {
+        <a class="btn btn-principal" [routerLink]="['/evenements', e.id, 'reserver']">Réserver</a>
+      }
+      <a class="btn" routerLink="/evenements">← Retour à la liste</a>
+    </div>
+  </article>
+} @else {
+  <div class="panneau">
+    <h1>Événement introuvable</h1>
+    <a class="btn btn-principal" routerLink="/evenements">Retour à la liste</a>
+  </div>
+}

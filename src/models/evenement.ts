@@ -11,3 +11,11 @@ export interface Evenement {
   placesReservees: number;
   gratuit: boolean;
 }
+export type NouvelEvenement = Omit<Evenement, 'id' | 'placesReservees'>;
+export function placesRestantes(e: Evenement): number {
+  return e.capacite - e.placesReservees;
+}
+
+export function estTermine(e: Evenement): boolean {
+  return e.date.getTime() < Date.now();
+}

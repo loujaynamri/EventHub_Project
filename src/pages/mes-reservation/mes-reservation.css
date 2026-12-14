@@ -1,0 +1,4 @@
+.liste { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.ligne { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+h3 { margin: 0 0 .3rem; }
+p { margin: .2rem 0; }

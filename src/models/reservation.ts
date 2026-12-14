@@ -5,4 +5,6 @@ export interface Reservation {
   nbPlaces: number;
   telephone: string;
   dateReservation: Date;
+   nomComplet: string;
 }
+export type SaisieReservation = Pick<Reservation, 'nomComplet' | 'telephone' | 'nbPlaces'>;

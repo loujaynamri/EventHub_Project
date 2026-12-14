@@ -1,0 +1,10 @@
+h1 { margin: .6rem 0 .2rem; }
+.club { color: #6b7280; margin-top: 0; }
+.termine { margin-left: .5rem; font-weight: bold; color: #6b7280; }
+ul { list-style: none; padding: 0; line-height: 1.9; }
+.barre { height: 14px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+.rempli { height: 100%; background: #4f46e5; transition: width .3s; }
+.rempli.plein { background: #dc2626; }
+.etat { font-weight: 600; color: #b45309; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
+.actions .alerte { margin: 0; }
