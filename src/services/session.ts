@@ -8,7 +8,7 @@ interface Compte extends Utilisateur {
 const COMPTES: readonly Compte[] = [
   { email: 'etudiant@iset.tn',
     motDePasse: 'etudiant123',
-    nom: 'Sami Ben Salah',
+    nom: 'Etudiant ISET',
     role: 'etudiant'
   },
   { email: 'club@iset.tn',
