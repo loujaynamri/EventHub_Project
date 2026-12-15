@@ -1,4 +1,12 @@
 export type Categorie = 'atelier' | 'conference' | 'competition' | 'sortie';
+
+export const CATEGORIES: readonly { valeur: Categorie; libelle: string }[] = [
+  { valeur: 'atelier', libelle: 'Atelier' },
+  { valeur: 'conference', libelle: 'Conférence' },
+  { valeur: 'competition', libelle: 'Compétition' },
+  { valeur: 'sortie', libelle: 'Sortie' },
+];
+
 export interface Evenement {
   id: number;
   titre: string;

@@ -1,7 +1,7 @@
 import { Session } from '../../services/session';
 import { Component,inject, input,signal } from '@angular/core';
-import { ReactiveFormsModule , NonNullableFormBuilder,Validator} from '@angular/forms';
-import {  Router } from '@angular/router';
+import { ReactiveFormsModule , NonNullableFormBuilder, Validators} from '@angular/forms';
+import { Router } from '@angular/router';
 @Component({
   imports: [ReactiveFormsModule],
   selector: 'app-connexion',

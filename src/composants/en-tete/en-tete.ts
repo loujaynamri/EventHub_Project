@@ -1,7 +1,7 @@
-import { reserve } from './../../services/reserve';
+import { Reservations } from '../../services/reservations';
 import { Component ,inject} from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { auth } from '../../services/auth';
+import { Session } from '../../services/session';
 @Component({
   imports: [RouterLink,RouterLinkActive],
   selector: 'app-en-tete',

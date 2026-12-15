@@ -1,14 +1,13 @@
-import { Component, computed, inject, input } from '@angular/core';
-import { EnTete } from '../../composants/en-tete/en-tete';
+import { Component, computed, inject, input,numberAttribute } from '@angular/core';
 import { BadgeCategorie } from '../../composants/badge-categorie/badge-categorie';
 import { Evenements } from '../../services/evenements';
 import { Reservations } from '../../services/reservations';
-import { placesRestantes } from '../../models/evenement';
+import { placesRestantes ,estTermine} from '../../models/evenement';
 import { EtatPlaces } from '../../pipes/etat-places';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 @Component({
-  imports: [EnTete,DatePipe,RouterLink,BadgeCategorie,EtatPlaces],
+  imports: [DatePipe,RouterLink,BadgeCategorie,EtatPlaces],
   selector: 'app-detail-evenement',
   styleUrl: './detail-evenement.css',
   templateUrl: './detail-evenement.html',

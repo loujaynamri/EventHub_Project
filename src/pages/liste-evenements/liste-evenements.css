@@ -1,7 +1,20 @@
-
-.liste-evenements {
+.filtres {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 25px;
-  padding: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.filtres .champ {
+  margin-bottom: 0;
+}
+.favoris {
+  font-weight: 600;
+}
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+.vide {
+  grid-column: 1 / -1;
 }

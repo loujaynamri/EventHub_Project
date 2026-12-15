@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject,computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { Evenements } from '../../services/evenements';
@@ -12,8 +12,9 @@ import { Reservations } from '../../services/reservations';
 export class MesReservation {
     private readonly reservations = inject(Reservations);
     private readonly evenements = inject(Evenements);
-     protected readonly lignes = computed(() =>
-    this.reservations.mesReservations().map((reservation: { evenementId: any; }) => ({
+    protected readonly lignes = computed(() =>
+    this.reservations.mesReservations().map((reservation: {
+      evenementId: any; }) => ({
       reservation,
       evenement: this.evenements.trouver(reservation.evenementId),
     })),
