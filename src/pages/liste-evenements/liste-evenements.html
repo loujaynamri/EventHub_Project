@@ -1,9 +1,46 @@
+<h1>Événements des clubs</h1>
 
-<div class="liste-evenements">
+<section class="filtres panneau">
+  <div class="champ">
+    <label for="recherche">Recherche (titre ou club)</label>
+    <!-- ngModel autorisé ici (ET-08) : two-way binding sur un signal -->
+    <input id="recherche" type="search" placeholder="Ex. robotique" [(ngModel)]="recherche" />
+  </div>
 
-  @for (e of event; track e.id) {
-    <app-carte-evenement [evenement]="e">
-    </app-carte-evenement>
+  <div class="champ">
+    <label for="categorie">Catégorie</label>
+    <select id="categorie" (change)="changerCategorie($event)">
+      <option value="toutes" [selected]="categorie() === 'toutes'">Toutes</option>
+      @for (c of categories; track c.valeur) {
+        <option [value]="c.valeur" [selected]="categorie() === c.valeur">{{ c.libelle }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="champ">
+    <label for="tri">Trier par</label>
+    <select id="tri" (change)="changerTri($event)">
+      <option value="date-asc" [selected]="tri() === 'date-asc'">Date (croissante)</option>
+      <option value="date-desc" [selected]="tri() === 'date-desc'">Date (décroissante)</option>
+      <option value="places-asc" [selected]="tri() === 'places-asc'">Places restantes (croissant)</option>
+      <option value="places-desc" [selected]="tri() === 'places-desc'">Places restantes (décroissant)</option>
+    </select>
+  </div>
+</section>
+
+<p class="favoris">★ Favoris : {{ favoris().length }}</p>
+
+<div class="grille">
+  @for (
+    e of evenements.liste() | filtreEvenements: recherche() : categorie() | triEvenements: tri();
+    track e.id
+  ) {
+    <app-carte-evenement
+      [evenement]="e"
+      [estFavori]="favoris().includes(e.id)"
+      (favori)="basculerFavori($event)"
+    />
+  } @empty {
+    <p class="alerte alerte-info vide">Aucun événement ne correspond à votre recherche</p>
   }
-
 </div>
