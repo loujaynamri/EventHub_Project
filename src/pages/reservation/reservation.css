@@ -183,10 +183,3 @@ button.btn:disabled {
 form .btn-principal {
   justify-self: start;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  input,
-  .btn {
-    transition: none;
-  }
-}
