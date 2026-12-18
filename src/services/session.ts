@@ -24,7 +24,7 @@ export class Session {
   readonly connecte = computed(() => this._utilisateur() !== null);
   readonly role = computed(() => this._utilisateur()?.role ?? null);
   readonly estOrganisateur = computed(() => this.role() === 'organisateur');
-   connecter(email: string, motDePasse: string): boolean {
+  connecter(email: string, motDePasse: string): boolean {
     const compte = COMPTES.find(
       (c) => c.email === email.trim().toLowerCase() && c.motDePasse === motDePasse,
     );

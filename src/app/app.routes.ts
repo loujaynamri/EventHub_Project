@@ -17,7 +17,7 @@ export const routes: Routes =
     )
   },
   {
-    path:'evenements/:id/reservation',loadComponent:()=>
+    path:'evenements/:id/reserver',loadComponent:()=>
     import('../pages/reservation/reservation').then(
       m=>m.Reservation
     )

@@ -1,1 +1,82 @@
-<p>reservation works!</p>
+@if (confirmee()) {
+  <section class="panneau">
+    <p class="alerte alerte-succes">Votre réservation est confirmée. Merci !</p>
+    <a class="btn btn-principal" routerLink="/mes-reservations">Aller à « Mes réservations »</a>
+  </section>
+} @else if (evenement(); as e) {
+  <section class="panneau">
+    <h1>Réserver : {{ e.titre }}</h1>
+
+    @if (termine()) {
+      <p class="alerte alerte-erreur">Cet événement est terminé.</p>
+    } @else if (restantes() <= 0) {
+      <p class="alerte alerte-erreur">Cet événement est complet.</p>
+    } @else if (dejaInscrit()) {
+      <p class="alerte alerte-info">Vous êtes déjà inscrit à cet événement.</p>
+    } @else {
+      <p>Places restantes : {{ restantes() }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="soumettre()" novalidate>
+        @let nom = form.controls.nomComplet;
+        <div class="champ">
+          <label for="nom">Nom complet</label>
+          <input id="nom" type="text" formControlName="nomComplet" />
+          @if (nom.invalid && nom.touched) {
+            @if (nom.hasError('required')) {
+              <p class="erreur">Le nom est obligatoire.</p>
+            } @else {
+              <p class="erreur">Saisissez au moins deux mots (prénom et nom).</p>
+            }
+          }
+        </div>
+
+        @let tel = form.controls.telephone;
+        <div class="champ">
+          <label for="tel">Téléphone</label>
+          <input id="tel" type="tel" formControlName="telephone" />
+          @if (tel.invalid && tel.touched) {
+            @if (tel.hasError('required')) {
+              <p class="erreur">Le téléphone est obligatoire.</p>
+            } @else {
+              <p class="erreur">Le téléphone doit contenir exactement 8 chiffres.</p>
+            }
+          }
+        </div>
+
+        @let nb = form.controls.nbPlaces;
+        <div class="champ">
+          <label for="nb">Nombre de places (1 à 4)</label>
+          <input id="nb" type="number" formControlName="nbPlaces" />
+          @if (nb.invalid && nb.touched) {
+            @if (nb.hasError('required')) {
+              <p class="erreur">Le nombre de places est obligatoire.</p>
+            } @else if (nb.hasError('min') || nb.hasError('max')) {
+              <p class="erreur">Vous pouvez réserver entre 1 et 4 places.</p>
+            } @else if (nb.hasError('placesDisponibles')) {
+              <p class="erreur">Il ne reste que {{ restantes() }} place(s).</p>
+            }
+          }
+        </div>
+
+        @let reglement = form.controls.reglement;
+        <div class="champ">
+          <label class="case">
+            <input type="checkbox" formControlName="reglement" />
+            J'accepte le règlement du club
+          </label>
+          @if (reglement.invalid && reglement.touched) {
+            <p class="erreur">Vous devez accepter le règlement.</p>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-principal">Confirmer la réservation</button>
+        <a class="btn" [routerLink]="['/evenements', e.id]">Annuler</a>
+      </form>
+    }
+    </section>
+    } @else {
+      <section class="panneau">
+        <h1>Événement introuvable</h1>
+        <a class="btn btn-principal" routerLink="/evenements">Retour à la liste</a>
+      </section>
+    }
