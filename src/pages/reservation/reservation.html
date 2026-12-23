@@ -15,7 +15,9 @@
       <p class="alerte alerte-info">Vous êtes déjà inscrit à cet événement.</p>
     } @else {
       <p>Places restantes : {{ restantes() }}</p>
-
+      @if (echec()) {
+        <p class="alerte alerte-erreur">Connectez-vous pour réserver.</p>
+      }
       <form [formGroup]="form" (ngSubmit)="soumettre()" novalidate>
         @let nom = form.controls.nomComplet;
         <div class="champ">

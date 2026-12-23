@@ -27,7 +27,9 @@
       }
     </div>
 
-
+    @if (erreur()) {
+      <p class="erreur" role="alert">Email ou mot de passe incorrect.</p>
+    }
     <button type="submit" class="btn btn-principal">Se connecter</button>
 
     <p class="aide">

@@ -1,0 +1,32 @@
+<section class="tableau">
+  <h1>Tableau de bord organisateur</h1>
+
+  <div class="cartes">
+    <article><span>Événements</span><strong>{{ total() }}</strong></article>
+    <article><span>À venir</span><strong>{{ aVenir() }}</strong></article>
+    <article><span>Places réservées</span><strong>{{ placesReservees() }}</strong></article>
+    <article><span>Taux de remplissage moyen</span><strong>{{ tauxMoyen() }} %</strong></article>
+    <article><span>Événements complets</span><strong>{{ complets() }}</strong></article>
+  </div>
+
+  @if (plusDemande(); as top) {
+    <p>
+      Événement le plus demandé :
+      <a [routerLink]="['/evenements', top.id]">{{ top.titre }}</a>
+      ({{ top.placesReservees }} places réservées)
+    </p>
+  }
+
+  <h2>Classement par taux de remplissage</h2>
+  <ul>
+    @for (e of classement(); track e.id) {
+      <li>
+        <a [routerLink]="['/evenements', e.id]">{{ e.titre }}</a>
+        <progress [value]="e.taux" max="100"></progress>
+        <span>{{ e.taux }} %</span>
+      </li>
+    } @empty {
+      <li>Aucun événement.</li>
+    }
+  </ul>
+</section>

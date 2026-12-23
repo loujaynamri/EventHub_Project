@@ -1,0 +1,33 @@
+.tableau {
+  max-width: 900px;
+  margin: auto;
+  padding: 1rem;
+}
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+.cartes article {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+}
+.cartes strong {
+  display: block;
+  font-size: 1.8rem;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  padding: .5rem 0;
+}
+li a {
+  flex: 1;
+}

@@ -13,11 +13,7 @@ export class MesReservation {
     private readonly reservations = inject(Reservations);
     private readonly evenements = inject(Evenements);
     protected readonly lignes = computed(() =>
-    this.reservations.mesReservations().map((reservation: {
-nbPlaces: any;
-dateReservation: string|number|Date;
-id: number;
-      evenementId: any; }) => ({
+    this.reservations.mesReservations().map((reservation)=>({
       reservation,
       evenement: this.evenements.trouver(reservation.evenementId),
     })),

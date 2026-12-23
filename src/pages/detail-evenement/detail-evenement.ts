@@ -17,7 +17,7 @@ export class DetailEvenement {
   private readonly evenements = inject(Evenements);
   private readonly reservations = inject(Reservations);
   protected readonly evenement = computed(() => this.evenements.trouver(this.id()));
-   protected readonly restantes = computed(() => {
+  protected readonly restantes = computed(() => {
     const e = this.evenement();
     return e ? placesRestantes(e) : 0;
   });

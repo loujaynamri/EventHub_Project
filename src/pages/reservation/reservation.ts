@@ -33,7 +33,6 @@ export class Reservation implements OnInit {
     return e ? estTermine(e) : false;
   });
   protected readonly dejaInscrit = computed(() => this.reservations.aReserve(this.id()));
-  protected readonly confirmee = signal(false);
 
   protected form = this.creerFormulaire(0);
 
@@ -51,18 +50,20 @@ export class Reservation implements OnInit {
       reglement: [false, Validators.requiredTrue],
     });
   }
-
+  protected readonly echec = signal(false);
+  protected readonly confirmee = signal(false);
   protected soumettre(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
     const valeurs = this.form.getRawValue();
-    this.reservations.ajouter(this.id(), {
-      nomComplet: valeurs.nomComplet.trim(),
-      telephone: valeurs.telephone,
-      nbPlaces: Number(valeurs.nbPlaces),
+    const resultat = this.reservations.ajouter(this.id(), {
+    nomComplet: valeurs.nomComplet.trim(),
+    telephone: valeurs.telephone,
+    nbPlaces: Number(valeurs.nbPlaces),
     });
-    this.confirmee.set(true);
+    this.confirmee.set(resultat !== null);
+    this.echec.set(resultat === null);
   }
 }
